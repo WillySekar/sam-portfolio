@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sam William S — Android Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0D47A1;
+    --accent: #1976D2;
+    --accent-light: #E3F2FD;
+    --accent-glow: #42A5F5;
+    --dark: #0A0F1E;
+    --dark2: #111827;
+    --card: #141C2E;
+    --card2: #1A2540;
+    --text: #E8EAF6;
+    --muted: #7986A3;
+    --border: rgba(66,165,245,0.2);
+    --green: #00E676;
+    --tag-bg: rgba(25,118,210,0.15);
+    --tag-text: #90CAF9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--dark); color: var(--text); font-family: 'Space Grotesk', sans-serif; line-height: 1.6; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; width: 100%; background: rgba(10,15,30,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); z-index: 100; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--accent-glow); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent-glow); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 80px 2rem 0; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(25,118,210,0.12) 0%, transparent 70%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(66,165,245,0.06) 0%, transparent 70%); pointer-events: none; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--tag-bg); border: 1px solid var(--border); padding: 6px 14px; border-radius: 50px; font-size: 0.82rem; color: var(--tag-text); margin-bottom: 1.5rem; }
+  .badge-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+  .hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 0.5rem; }
+  .hero h1 span { color: var(--accent-glow); }
+  .hero-role { font-size: 1.2rem; color: var(--muted); margin-bottom: 1.5rem; font-weight: 400; }
+  .hero-desc { color: var(--muted); font-size: 1rem; line-height: 1.8; margin-bottom: 2rem; max-width: 480px; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: background 0.2s, transform 0.1s; }
+  .btn-primary:hover { background: var(--primary); transform: translateY(-1px); }
+  .btn-outline { border: 1px solid var(--border); color: var(--tag-text); padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: border-color 0.2s, background 0.2s; }
+  .btn-outline:hover { border-color: var(--accent-glow); background: var(--tag-bg); }
+
+  /* HERO VISUAL */
+  .hero-visual { display: flex; justify-content: center; }
+  .code-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; font-family: 'Courier New', monospace; font-size: 0.85rem; line-height: 1.7; max-width: 380px; width: 100%; position: relative; overflow: hidden; }
+  .code-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-glow)); }
+  .code-dots { display: flex; gap: 6px; margin-bottom: 1rem; }
+  .code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+  .code-dots span:nth-child(1){background:#FF5F57} .code-dots span:nth-child(2){background:#FEBC2E} .code-dots span:nth-child(3){background:#28C840}
+  .c-kw{color:#569CD6} .c-cls{color:#4EC9B0} .c-fn{color:#DCDCAA} .c-str{color:#CE9178} .c-cmt{color:#6A9955} .c-num{color:#B5CEA8} .c-var{color:#9CDCFE}
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.5rem; }
+  .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem 1rem; text-align: center; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--accent-glow); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+  /* SECTIONS */
+  section { padding: 80px 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-tag { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-glow); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; margin-bottom: 0.75rem; }
+  .section-sub { color: var(--muted); font-size: 1rem; max-width: 560px; }
+  .divider { height: 1px; background: var(--border); margin: 0 auto; max-width: 1100px; }
+
+  /* SKILLS */
+  #skills { background: var(--dark2); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .skill-cat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; transition: border-color 0.2s; }
+  .skill-cat:hover { border-color: var(--accent-glow); }
+  .skill-cat-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .skill-cat-title { font-weight: 600; font-size: 1rem; margin-bottom: 1rem; color: var(--text); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { background: var(--tag-bg); color: var(--tag-text); font-size: 0.78rem; font-weight: 500; padding: 4px 12px; border-radius: 50px; border: 1px solid rgba(66,165,245,0.15); }
+
+  /* EXPERIENCE */
+  .exp-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; margin-top: 2rem; position: relative; overflow: hidden; }
+  .exp-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--accent), var(--accent-glow)); border-radius: 0 3px 3px 0; }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+  .exp-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; }
+  .exp-company { color: var(--accent-glow); font-size: 0.95rem; font-weight: 500; margin-top: 4px; }
+  .exp-period { background: var(--tag-bg); color: var(--tag-text); padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 500; white-space: nowrap; }
+  .exp-list { list-style: none; margin-top: 1rem; }
+  .exp-list li { color: var(--muted); font-size: 0.92rem; padding: 6px 0 6px 1.2rem; position: relative; line-height: 1.6; }
+  .exp-list li::before { content: '▸'; color: var(--accent-glow); position: absolute; left: 0; font-size: 0.8rem; top: 7px; }
+
+  /* PROJECTS */
+  #projects { background: var(--dark2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.2s; }
+  .project-card:hover { border-color: var(--accent-glow); transform: translateY(-3px); }
+  .proj-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.25rem; }
+  .proj-icon.blue { background: rgba(25,118,210,0.2); }
+  .proj-icon.green { background: rgba(0,230,118,0.1); }
+  .proj-icon.orange { background: rgba(255,152,0,0.15); }
+  .proj-icon.purple { background: rgba(156,39,176,0.15); }
+  .proj-icon.teal { background: rgba(0,188,212,0.15); }
+  .proj-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 50px; margin-bottom: 0.75rem; }
+  .badge-prod { background: rgba(0,230,118,0.1); color: #00E676; border: 1px solid rgba(0,230,118,0.25); }
+  .badge-learning { background: rgba(255,152,0,0.1); color: #FFB74D; border: 1px solid rgba(255,152,0,0.2); }
+  .proj-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .proj-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.7; flex: 1; margin-bottom: 1.25rem; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* EDUCATION */
+  .edu-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start; }
+  .edu-icon { width: 52px; height: 52px; border-radius: 12px; background: rgba(25,118,210,0.2); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
+  .edu-degree { font-family: 'Syne', sans-serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+  .edu-school { color: var(--accent-glow); font-size: 0.95rem; margin-bottom: 4px; }
+  .edu-meta { color: var(--muted); font-size: 0.85rem; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; text-align: center; text-decoration: none; transition: border-color 0.2s, transform 0.2s; display: block; }
+  .contact-card:hover { border-color: var(--accent-glow); transform: translateY(-2px); }
+  .contact-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .contact-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .contact-value { color: var(--tag-text); font-size: 0.92rem; font-weight: 500; word-break: break-all; }
+
+  /* FOOTER */
+  footer { background: var(--dark2); border-top: 1px solid var(--border); text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; }
+  footer span { color: var(--accent-glow); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .hero-inner { animation: fadeUp 0.7s ease both; }
+  .hero-stats { animation: fadeUp 0.8s 0.2s ease both; }
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .hero-inner{grid-template-columns:1fr}
+    .hero-visual{display:none}
+    nav{padding:0 1rem}
+    .nav-links{gap:1rem}
+    .edu-card{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SW</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="badge-dot"></span> Open to new opportunities</div>
+      <h1>Sam<br><span>William S</span></h1>
+      <p class="hero-role">Android Developer · Chennai, India</p>
+      <p class="hero-desc">Building production-grade Android applications with Java & Kotlin. Passionate about real-time systems, on-device ML, and scalable microservices with Spring Boot & Kafka.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="https://github.com/WillySekar" target="_blank" class="btn-outline">GitHub Profile</a>
+        <button onclick="openResume()" class="btn-primary">View Resume</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div>
+        <div class="code-card">
+          <div class="code-dots"><span></span><span></span><span></span></div>
+<pre><span class="c-kw">class</span> <span class="c-cls">SamWilliam</span> : <span class="c-cls">Developer</span>() {
+
+  <span class="c-kw">val</span> <span class="c-var">role</span> = <span class="c-str">"Android Developer"</span>
+  <span class="c-kw">val</span> <span class="c-var">experience</span> = <span class="c-str">"1.5 years"</span>
+  <span class="c-kw">val</span> <span class="c-var">location</span> = <span class="c-str">"Chennai, India"</span>
+
+  <span class="c-kw">val</span> <span class="c-var">skills</span> = listOf(
+    <span class="c-str">"Android (Java)"</span>,
+    <span class="c-str">"Jetpack Compose"</span>,
+    <span class="c-str">"Spring Boot"</span>,
+    <span class="c-str">"Kafka"</span>, <span class="c-str">"ML Kit"</span>
+  )
+
+  <span class="c-fn">fun</span> <span class="c-fn">currentFocus</span>() =
+    <span class="c-str">"Wallet Microservice +
+     Jetpack Compose UI"</span>
+}</pre>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><div class="stat-num">1.5</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat-card"><div class="stat-num">5+</div><div class="stat-label">Projects Built</div></div>
+          <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Production Apps</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-tag">What I Work With</div>
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-sub">A focused set of tools built through real production work and serious personal projects.</p>
+    <div class="skills-grid">
+      <div class="skill-cat">
+        <div class="skill-cat-icon">📱</div>
+        <div class="skill-cat-title">Android Development</div>
+        <div class="skill-tags">
+          <span class="tag">Android Java</span>
+          <span class="tag">Kotlin (Basic)</span>
+          <span class="tag">Jetpack Compose</span>
+          <span class="tag">CameraX</span>
+          <span class="tag">RoomDataBase</span>
+          <span class="tag">Android Studio</span>
+          <span class="tag">Retrofit</span>
+          <span class="tag">XML</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-icon">🤖</div>
+        <div class="skill-cat-title">Machine Learning</div>
+        <div class="skill-tags">
+          <span class="tag">ML Kit</span>
+          <span class="tag">Face Mesh Detection</span>
+          <span class="tag">Text Recognition</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-icon">⚙️</div>
+        <div class="skill-cat-title">Backend / Java</div>
+        <div class="skill-tags">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Apache Kafka</span>
+          <span class="tag">Kafka Streams</span>
+          <span class="tag">WebSocket</span>
+          <span class="tag">REST API</span>
+          <span class="tag">Microservices</span>
+        </div>
+      </div>
+      <div class="skill-cat">
+        <div class="skill-cat-icon">🗄️</div>
+        <div class="skill-cat-title">Databases & Tools</div>
+        <div class="skill-tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">SQLite</span>
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Intellji</span>
+          <span class="tag">Postman</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-tag">Where I've Worked</div>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Android Developer</div>
+          <div class="exp-company">Zonse Technologies — POS Lottery Platform (Production)</div>
+        </div>
+        <div class="exp-period">2023 – Present</div>
+      </div>
+      <ul class="exp-list">
+        <li>Developed and maintained production POS Android app for Zonse Lotto & Derby Lotto lottery platforms.</li>
+        <li>Implemented Lotto 5/90, 5/45, Jackpot, and Soccer Pool game modules with complex multi-combination betting logic.</li>
+        <li>Built Soccer Pool (Soccer 15/10/5) with dynamic ticket cost engine based on double/triple combination matrix (up to 729 combinations).</li>
+        <li>Engineered real-time draw results, secure ticket generation, and payment flow integrated with POS hardware.</li>
+        <li>Ensured production stability across multiple lottery terminal deployments through testing and code reviews.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-tag">Things I've Built</div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-sub">From real-time ML inference on Android to event-driven microservices — here's what I've been building.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="proj-icon blue">🎰</div>
+        <span class="proj-badge badge-prod">● Production</span>
+        <div class="proj-title">POS Lottery App</div>
+        <div class="proj-desc">Android-based POS application for Zonse Lotto & Derby Lotto. Features Lotto 5/90, 5/45, Jackpots, and Soccer Pool (15/10/5) with combination-based ticket pricing, real-time draws, and payment flow on POS hardware.</div>
+        <div class="proj-tags"><span class="tag">Android Java</span><span class="tag">POS</span><span class="tag">Game Logic</span><span class="tag">Production</span><span class="tag">XML</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-icon green">🧠</div>
+        <span class="proj-badge badge-prod">● Android</span>
+        <div class="proj-title">Face Attendance System</div>
+        <div class="proj-desc">Real-time attendance system using on-device ML. Extracts 192-dim face embeddings via MobileFaceNet (TFLite) + ML Kit Face Mesh. Euclidean distance matching, CameraX pipeline with frame throttling, and local SQLite storage.</div>
+        <div class="proj-tags"><span class="tag">ML Kit</span><span class="tag">TFLite</span><span class="tag">CameraX</span><span class="tag">SQLite</span><span class="tag">Java</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-icon orange">🚨</div>
+        <span class="proj-badge badge-learning">◆ Learning</span>
+        <div class="proj-title">Real-Time Fraud Detection</div>
+        <div class="proj-desc">Kafka Streams-based fraud engine with windowed velocity checks, exactly-once processing, and RocksDB state stores. Detects high-value withdrawals and publishes fraud alerts. Includes a React monitoring UI.</div>
+        <div class="proj-tags"><span class="tag">Spring Boot</span><span class="tag">Kafka Streams</span><span class="tag">Websocket</span><span class="tag">React</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-icon purple">💳</div>
+        <span class="proj-badge badge-learning">◆ Learning</span>
+        <div class="proj-title">Wallet Microservice</div>
+        <div class="proj-desc">Microservice-based digital wallet handling deposits, withdrawals, account management, and transaction history. Kafka for async event-driven communication between services, PostgreSQL for transactional persistence.</div>
+        <div class="proj-tags"><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Kafka</span><span class="tag">Microservices</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-icon teal">🔔</div>
+        <span class="proj-badge badge-learning">◆ Learning</span>
+        <div class="proj-title">Alert Management System</div>
+        <div class="proj-desc">Spring Boot service that monitors financial thresholds and triggers real-time alerts via Kafka event streaming and WebSocket push notifications to a live frontend dashboard.</div>
+        <div class="proj-tags"><span class="tag">Spring Boot</span><span class="tag">Kafka</span><span class="tag">WebSocket</span></div>
+      </div>
+
+      <div class="project-card">
+        <div class="proj-icon blue">📄</div>
+        <span class="proj-badge badge-prod">● Android</span>
+        <div class="proj-title">Text Detection App</div>
+        <div class="proj-desc">Android app using ML Kit Text Recognition API for real-time on-device OCR. Detects and extracts text from live camera input with high accuracy.</div>
+        <div class="proj-tags"><span class="tag">ML Kit</span><span class="tag">OCR</span><span class="tag">Android Java</span><span class="tag">CameraX</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-tag">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-card" style="margin-top:2rem">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">B.E. Mechanical Engineering</div>
+        <div class="edu-school">Francis Xavier Engineering College, Tirunelveli</div>
+        <div class="edu-meta">Anna University Affiliated &nbsp;·&nbsp; 2017 – 2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Contact</h2>
+    <p class="section-sub">Open to Android Developer roles. Feel free to reach out via any of the channels below.</p>
+    <div class="contact-grid">
+      <a href="mailto:samwilliam0609@gmail.com" class="contact-card">
+        <div class="contact-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#42A5F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">samwilliam0609@gmail.com</div>
+      </a>
+      <a href="tel:9080978508" class="contact-card">
+        <div class="contact-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#42A5F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1.09-1.09a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">+91 9080975708</div>
+      </a>
+      <a href="https://github.com/WillySekar" target="_blank" class="contact-card">
+        <div class="contact-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="#42A5F5"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        </div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-value">github.com/WillySekar</div>
+      </a>
+      <a href="https://linkedin.com/in/sam-william-113ab4255" target="_blank" class="contact-card" >
+        <div class="contact-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="#0A66C2"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">linkedin.com/in/sam-william</div> 
+      </a>
+
+      <div class="contact-card">
+        <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="1em" height="1em" fill="#0A66C2">
+             <path d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"/></svg>
+        </div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Chennai, Tamil Nadu, India</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Built with care · <span>Sam William S</span> · Android Developer · 2025</p>
+</footer>
+<div id="resumeModal" style="
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(10,15,30,0.95);
+  z-index:999;
+  padding:20px;
+">
+
+  <!-- Top Bar -->
+  <div style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+  ">
+    <div style="color:#42A5F5; font-weight:600;">
+      Resume
+    </div>
+
+    <div style="display:flex; gap:10px;">
+      <a href="Sam_William_Resume.pdf" target="_blank" class="btn-outline">Open in New Tab</a>
+      <a href="Sam_William_Resume.pdf" download class="btn-primary">Download</a>
+      <button onclick="closeResume()" class="btn-outline">Close</button>
+    </div>
+  </div>
+
+  <!-- PDF Viewer -->
+  <iframe 
+    src="Sam_William_Resume.pdf"
+    style="width:100%; height:90%; border:none; border-radius:10px;">
+  </iframe>
+</div>
+<script>
+function openResume() {
+  document.getElementById("resumeModal").style.display = "block";
+}
+
+function closeResume() {
+  document.getElementById("resumeModal").style.display = "none";
+}
+</script>
+</body>
+
+</html>
+
+
